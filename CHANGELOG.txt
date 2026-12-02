@@ -1,0 +1,42 @@
+DRAWLIST - CHANGELOG
+Made by @tezaghandur
+
+v1.1 (2026-11-29)
+- Tidak lagi memakai ActiveX (vla-/vlax-/vl-load-com). Sekarang bisa jalan di
+  AutoCAD for Mac dan AutoCAD LT 2024+.
+- Title block bisa dibaca dari Model Space, Layout, atau keduanya
+  (pengaturan *DL-SOURCE*, default "ALL").
+- Nomor gambar dobel otomatis dilewati (Model Space didahulukan) dan
+  dicatat di command line.
+- Command line menampilkan jumlah title block per sumber (Model / Layout).
+- Command baru DRAWLISTSET untuk mengganti layer teks dan layer garis tabel.
+  Disimpan per user (berlaku untuk semua gambar), bisa memilih layer dari objek,
+  bisa langsung memindah tabel yang sudah ada, dan ada opsi Reset ke default.
+  Command DRAWLIST sendiri tetap tidak menanyakan layer.
+- DRAWLISTSET > Source: pilih title block dibaca dari Model, Layout, atau
+  All. Disimpan per user, didahulukan dari *DL-SOURCE*. DRAWLIST
+  menampilkan sumber yang sedang dipakai.
+- Nama tag atribut bisa lebih dari satu (mis. DN atau DRAWING NUMBER) dan
+  bisa dicocokkan lewat tag maupun prompt atribut.
+- Mendukung title block berupa dynamic block.
+- Perbaikan: pada mode 1 tabel, tabel bergeser dari titik yang diklik
+  (skala memakai titik bawah tabel). Sekarang tepat di titik kiri-atas yang diklik.
+- Tidak lagi memakai command SCALE dan REGEN: ukuran akhir langsung dihitung
+  saat menggambar. Bebas gangguan osnap.
+- Mendukung UCS yang tidak sama dengan World.
+- Satu kali Ctrl+Z membatalkan seluruh hasil DRAWLIST.
+- Otomatis pindah ke Model Space kalau dijalankan dari Layout.
+- Hapus tabel lama lebih cepat (filter xdata langsung).
+- Peringatan kalau tabel lama ada di layer terkunci.
+- Garis dobel dihapus (jumlah objek lebih sedikit, file lebih ringan).
+- Urutan nomor natural: A-2 sebelum A-10.
+- Pengaturan dikumpulkan di bagian atas file: nama blok, tag, kategori,
+  layer, skala, batas baris, footer.
+- Footer "Made by @tezaghandur" bisa digambar di bawah tabel (opsional).
+- Tanda tangan di command line: "DRAWLIST v1-1 by @tezaghandur" (bisa diganti di *DL-SIGN*).
+- Semua prompt dan pesan di command line sekarang berbahasa Inggris
+  (DRAWLISTSET: Text / Line / Source / Reset / Exit).
+- Kode yang tidak dipakai dihapus (DL:WrapTitle, DL:TextWidth, DA_DONT_CHANGE).
+
+v1.0
+- Versi awal untuk ZWCAD 2026.

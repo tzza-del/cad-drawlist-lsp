@@ -1,0 +1,208 @@
+# Tutorial Instalasi & Pemakaian DRAWLIST
+
+**DRAWLIST v1-1 by @tezaghandur**
+
+Tutorial ini memandu Anda dari download sampai Drawing List pertama berhasil dibuat.
+Bisa dipakai di **AutoCAD** dan **ZWCAD**.
+
+> **Isi paket download**
+> - `DRAWLIST.lsp`: program utamanya
+> - File template DWG: berisi garis guideline dan blok `DRAWING INFO`
+> - `README.md`: dokumentasi lengkap
+
+---
+
+## Bagian A - Instalasi program (cukup sekali)
+
+### Langkah 1 - Download dan simpan paket
+Download paket DRAWLIST, lalu ekstrak (unzip) ke **folder yang tetap**, misalnya:
+
+```
+C:\CAD\DRAWLIST\
+```
+
+> **Penting:** jangan simpan di folder *Downloads* atau *Desktop*. Kalau foldernya
+> dipindah atau dihapus, CAD tidak bisa menemukan programnya lagi saat dibuka.
+
+### Langkah 2 - Buka AutoCAD / ZWCAD
+Buka program CAD seperti biasa. File gambar apa saja boleh terbuka.
+
+### Langkah 3 - Ketik command `APPLOAD`
+Di command line, ketik:
+
+```
+APPLOAD
+```
+
+lalu tekan **Enter**. Jendela *Load/Unload Applications* akan muncul.
+
+### Langkah 4 - Pilih file `DRAWLIST.lsp`
+Di jendela tersebut, buka folder tempat Anda menyimpan paket tadi
+(mis. `C:\CAD\DRAWLIST\`), lalu klik file **`DRAWLIST.lsp`**.
+
+### Langkah 5 - Load dan tambahkan ke Startup Suite
+1. Klik tombol **Load**. Di command line akan muncul:
+   ```
+   DRAWLIST v1.1 loaded. Type DRAWLIST to create/update, DRAWLISTSET for layer and title block source settings.
+   ```
+2. Supaya program otomatis aktif setiap kali CAD dibuka, tambahkan ke **Startup Suite**:
+   - Di bagian bawah jendela, klik ikon koper **Startup Suite → Contents...**
+   - Klik **Add...**, pilih lagi `DRAWLIST.lsp`, klik **Open**.
+   - Klik **Close**, lalu **Close** sekali lagi.
+
+> **Khusus AutoCAD:** kalau saat load muncul peringatan keamanan, tambahkan folder
+> program sebagai lokasi terpercaya: ketik `OPTIONS` → tab **Files** →
+> **Trusted Locations** → **Add** → pilih folder `C:\CAD\DRAWLIST\` → **OK**.
+
+Instalasi selesai. Langkah berikutnya hanya perlu dilakukan sekali untuk setiap
+template kantor atau proyek Anda.
+
+---
+
+## Bagian B - Menyiapkan template gambar (sekali per template)
+
+### Langkah 6 - Buka file template dari paket download
+Buka file template DWG yang ada di paket download. Di dalamnya ada dua hal:
+- **Garis guideline**: penanda posisi dan titik awal (*starting point*) tabel Drawing List.
+- **Blok `DRAWING INFO`**: blok title block yang dibaca DRAWLIST. Blok ini berisi
+  atribut nomor gambar (`DRAWING NUMBER`), judul (`TITLEA`), dan skala (`SCALE`).
+
+### Langkah 7 - Copy ke file DWG Anda
+1. Di file template, pilih **garis guideline** dan **blok `DRAWING INFO`**.
+2. Tekan **Ctrl+C**.
+3. Pindah ke file DWG proyek atau template kantor Anda, lalu tekan **Ctrl+V** dan klik
+   untuk menempatkannya.
+
+### Langkah 8 - Tempatkan garis guideline di halaman Drawing List
+Pindahkan **garis guideline** ke halaman yang biasa Anda pakai untuk Drawing List
+(lembar daftar gambar di proyek Anda). Titik awal pada guideline menunjukkan posisi
+**pojok kiri-atas** tabel nanti.
+
+### Langkah 9 - Masukkan penamaan gambar Anda ke blok `DRAWING INFO`
+Supaya tampilannya sama dengan title block yang biasa Anda pakai, masukkan
+elemen penamaan gambar Anda ke dalam blok kami:
+
+1. Pilih blok `DRAWING INFO`, lalu ketik **`BEDIT`** (atau double-click blok → **OK**)
+   untuk membuka Block Editor.
+2. Copy blok atau teks **penamaan gambar** dan **nomor gambar** yang biasa Anda pakai
+   ke dalam Block Editor ini.
+
+### Langkah 10 - Sesuaikan posisi atribut dengan template Anda
+Masih di Block Editor:
+
+1. **Explode** blok penamaan gambar milik Anda (ketik `EXPLODE`, pilih bloknya).
+2. Pindahkan atribut milik DRAWLIST ke posisi teks di template Anda:
+   - `TITLEA` → posisi **nama/judul gambar**
+   - `SCALE` → posisi **skala** (contoh isi: `NTS`, `1:100`)
+   - `DRAWING NUMBER` → posisi **nomor gambar / nomor halaman**
+3. Hapus teks lama milik Anda yang sudah digantikan atribut tadi, supaya tidak dobel.
+4. Atur tinggi teks, text style, dan layer atribut sesuai standar Anda.
+5. Klik **Close Block Editor → Save the changes**.
+6. Ketik **`ATTSYNC`** → pilih blok `DRAWING INFO`, supaya semua blok yang sudah
+   terpasang ikut ter-update.
+
+> **Jangan diubah:**
+> - Nama blok **`DRAWING INFO`**.
+> - **Tag** atribut (`DRAWING NUMBER`, `TITLEA`, `SCALE`). Posisi, ukuran, style,
+>   dan layer bebas diubah, tapi tag-nya jangan.
+>
+> Kalau nama blok atau tag diubah, DRAWLIST tidak bisa membaca datanya.
+
+### Langkah 11 - Posisikan halaman seperti biasa
+Tempatkan blok `DRAWING INFO` di setiap lembar gambar, persis di posisi title block
+yang biasa Anda pakai. Lalu isi datanya per lembar: **double-click** blok, isi
+`DRAWING NUMBER`, `TITLEA`, dan `SCALE`, lalu klik **OK**.
+
+> Awalan nomor gambar menentukan seksi di tabel:
+> `A...` → **ARCHITECTURAL**, `ID...` → **INTERIOR**, lainnya → **OTHER**.
+
+---
+
+## Bagian C - Membuat Drawing List
+
+### Langkah 12 - Jalankan `DRAWLIST`
+1. Ketik **`DRAWLIST`** lalu tekan **Enter**.
+2. Pilih jumlah tabel:
+   ```
+   Split the Drawing List into how many tables? [1/2] <1>:
+   ```
+   - `1` atau Enter: satu tabel.
+   - `2`: dua tabel berdampingan.
+   - Kalau gambarnya lebih dari 40, otomatis dibagi menjadi 2 tabel.
+3. Klik **starting point** di garis guideline:
+   ```
+   Pick the top-left point of the DRAWLIST:
+   ```
+4. Tabel Drawing List langsung terbuat:
+   ```
+   DRAWLIST done: 12 drawing(s), 1 table(s).
+   DRAWLIST v1-1 by @tezaghandur
+   ```
+
+**Update tabel:** setiap kali ada lembar baru atau data title block berubah, cukup
+jalankan `DRAWLIST` lagi. Tabel lama otomatis diganti yang baru.
+**Batal:** tekan **Ctrl+Z** sekali untuk menghapus seluruh hasil DRAWLIST.
+
+---
+
+## Catatan - Mengatur layer dan sumber data dengan `DRAWLISTSET`
+
+Secara default, DRAWLIST memakai:
+
+| Pengaturan | Default |
+|---|---|
+| Layer teks | `A-DIM` |
+| Layer garis tabel | `0` |
+| Sumber title block | sesuai pengaturan di file (`*DL-SOURCE*`) |
+
+Kalau standar kantor Anda berbeda, ubah lewat command **`DRAWLISTSET`**.
+Command `DRAWLIST` sendiri tidak akan menanyakan hal ini lagi.
+
+### Cara pakai
+Ketik **`DRAWLISTSET`** lalu Enter. Muncul pengaturan yang sedang aktif dan menu pilihan:
+
+```
+Text layer: A-DIM   |   Line layer: 0   |   Source: Model Space + Layout
+Change [Text/Line/Source/Reset/Exit] <Exit>:
+```
+
+Ketik huruf pilihan, lalu Enter:
+
+| Ketik | Fungsi | Penjelasan |
+|---|---|---|
+| `T` | **Text**: layer teks | Ketik nama layer baru, mis. `A-ANNO-TEXT`. Atau ketik `P` lalu klik objek apa saja yang sudah ada di layer tujuan, dan layernya akan diambil dari objek itu. |
+| `L` | **Line**: layer garis tabel | Caranya sama seperti Text. |
+| `S` | **Source**: sumber title block | `M` = hanya **Model Space**, `L` = hanya **Layout**, `A` = **All** (keduanya). Pilih sesuai tempat Anda meletakkan blok `DRAWING INFO`. |
+| `R` | **Reset** | Mengembalikan semua pengaturan ke default. |
+| `E` / Enter | **Exit** | Keluar dan menyimpan. |
+
+**Kalau di gambar sudah ada tabel**, setelah mengganti layer akan muncul pertanyaan:
+
+```
+Move existing table text to layer A-ANNO-TEXT? [Yes/No] <Yes>:
+```
+
+Tekan **Enter** (Yes) supaya tabel yang sudah ada langsung pindah layer,
+tanpa harus menjalankan `DRAWLIST` lagi.
+
+**Perlu diketahui:**
+- Pengaturan tersimpan di komputer Anda, jadi berlaku untuk **semua file**
+  dan tetap ada setelah CAD ditutup lalu dibuka lagi.
+- Layer yang belum ada di gambar akan **dibuat otomatis**.
+- Garis tabel selalu berwarna putih, apa pun layernya.
+
+---
+
+## Kalau ada masalah
+
+| Masalah | Solusi |
+|---|---|
+| `Unknown command "DRAWLIST"` | Program belum ter-load. Ulangi Langkah 3-5. |
+| `No DRAWING INFO block found ...` | Pastikan nama blok masih `DRAWING INFO`, nomor gambar sudah terisi, dan Source di `DRAWLISTSET` sesuai (Model / Layout / All). |
+| Tabel terlalu besar atau terlalu kecil | Satuan gambar Anda bukan mm. Lihat pengaturan `*DL-SCALE*` di README. |
+| Data tidak ter-update setelah blok diedit | Jalankan `ATTSYNC` pada blok `DRAWING INFO`, lalu `DRAWLIST` lagi. |
+| Muncul peringatan keamanan (AutoCAD) | Tambahkan folder program ke Trusted Locations (lihat Langkah 5). |
+
+---
+
+**DRAWLIST v1-1 by @tezaghandur**
